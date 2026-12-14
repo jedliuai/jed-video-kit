@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Fable 风格包 · 转场演示</title>
+<style>html,body{margin:0;background:#141413}canvas{display:block;width:100vw;max-width:177.78vh}</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="fable-fx.js"></script>
+<script>
+// 演示：两个合成镜头（A = 深色"真人口播"占位，B = 象牙白"录屏"占位）。真实使用时把 A/B 换成 <video> 即可。
+const mk = () => { const c = document.createElement('canvas'); c.width = 1920; c.height = 1080; return c; };
+const A = mk(), B = mk();
+function shotA() { const g = A.getContext('2d'); const gr = g.createLinearGradient(0, 0, 1920, 1080); gr.addColorStop(0, '#2b2a28'); gr.addColorStop(1, '#141413'); g.fillStyle = gr; g.fillRect(0, 0, 1920, 1080);
+  g.fillStyle = '#4a4843'; g.beginPath(); g.arc(960, 470, 190, 0, 7); g.fill(); g.fillRect(660, 700, 600, 400); g.fillStyle = '#D97757'; g.font = '600 44px Mono'; g.fillText('A · 真人口播（占位）', 60, 90); }
+function shotB() { const g = B.getContext('2d'); g.fillStyle = '#FAF9F5'; g.fillRect(0, 0, 1920, 1080); g.fillStyle = '#E8E6DC'; g.fillRect(160, 160, 1600, 760);
+  g.fillStyle = '#141413'; g.font = '600 120px Serif'; g.fillText('B · 录屏（占位）', 420, 560); }
+window.ready = (async () => { await FX.loadFonts('fonts/'); shotA(); shotB(); return true; })();
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+window.show = (kind, k) => { ctx.setTransform(1, 0, 0, 1, 0, 0); FX.transition(ctx, A, B, kind, k, { at: [960, 540] }); FX.grain(ctx, 1); };
+window.showOver = () => { ctx.drawImage(B, 0, 0); FX.chapter(ctx, '02', '造东西', 'BUILD', 1, { x: 64, y: 120 }); FX.caption(ctx, '外壳、固件、零件清单，{不到一天}就能下单', 2, { box: false }); FX.grain(ctx, 1); };
+</script>
