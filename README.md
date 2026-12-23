@@ -73,3 +73,9 @@ bash scripts/render-previews.sh   # 重新生成 docs/previews 里的预览 GIF
 - 一期视频里有「杰德说帅」或者明显能复用的片段，收工时拆出来放进对应分类：**一个组件一个文件夹**，里面放代码 + README（是什么、出处、参数、注意），并在 `src/demos.tsx` + `src/Root.tsx` 加一个演示，跑一下 `render-previews.sh` 出预览。
 - 写死的文案、时间、坐标都改成参数，默认值保留那一期的样子。
 - 只依赖 `lib/`、`themes/` 和库里其他组件，别 import 某一期工程里的东西。
+
+---
+
+<!-- jedliuai-footer -->
+由 **[杰德Jed](https://jedliuai.com/)**（Jed Liu）维护 · 用 AI 重构工作、生活与创作。<br />
+[全部开源项目](https://jedliuai.com/open-source/) · [GitHub](https://github.com/jedliuai) · [YouTube](https://www.youtube.com/@jedliuai)
