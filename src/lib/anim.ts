@@ -18,6 +18,13 @@ export const sine = (x: number) => -(Math.cos(Math.PI * clamp(x)) - 1) / 2;
 /** 指数缓出（冲进来再稳住） */
 export const outExpo = (x: number) => (clamp(x) === 1 ? 1 : 1 - Math.pow(2, -10 * clamp(x)));
 export const inExpo = (x: number) => (clamp(x) === 0 ? 0 : Math.pow(2, 10 * clamp(x) - 10));
+/** 五次平滑（起止都很柔，比 sine 更沉；推镜、窗口飞行用） */
+export const smoother = (x: number) => {
+	const k = clamp(x);
+	return k * k * k * (k * (6 * k - 15) + 10);
+};
+/** 五次缓出（大字、卡片进场用） */
+export const outQuint = (x: number) => 1 - Math.pow(1 - clamp(x), 5);
 
 /** 进出场包络：t0 进、t1 出，各 din / dout 秒 */
 export const inOut = (t: number, t0: number, t1: number, din = 0.35, dout = 0.35, ease = sine) =>
